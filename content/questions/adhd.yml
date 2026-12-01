@@ -1,0 +1,157 @@
+# ADHD, In Their Shoes. Scenes describe behavior, never a diagnosis: no one in a scene "has ADHD".
+# Leave out: late-onset ADHD, emotional dysregulation as a core symptom, defining functional
+# impairment, causes, prevalence, and treatment or medication. Response advice only where an
+# approved source supports it (JAN's accommodation ideas, asking rather than assuming).
+#
+# Fields (see content/README.md): id, type, topic, part, style, prompt, choices (one best: true),
+# research_shows, sources, moral, review (draft or reviewed), reviewed_by; optionally ask and note.
+
+# ---------------------------------------------------------------- Understand
+
+- id: adhd-001
+  type: in-their-shoes
+  topic: adhd
+  part: understand
+  style: scene
+  prompt: >
+    In a team meeting, a colleague keeps jumping in and finishing other people's sentences.
+    You are leading the meeting and want it to work for the whole group.
+  choices:
+    - text: "Talk with the colleague privately about how meetings could work better for them, and send everyone written minutes afterward."
+      best: true
+    - text: "Tell the colleague, in front of the group, that interrupting is rude."
+    - text: "Let it slide, and quietly resent it."
+    - text: "Stop inviting the colleague to meetings."
+  research_shows: >
+    Interrupting others and finding it hard to wait one's turn are among the behaviors that NIMH
+    and the CDC list for the hyperactive-impulsive side of ADHD. They can be part of how a person's
+    attention works, not a lack of respect. The Job Accommodation Network's ideas for the workplace
+    include meetings to discuss expectations and providing minutes of meetings, so no one has to
+    hold everything in mind.
+  sources: [cdc-adhd-symptoms, nimh-adhd, jan-adhd, jan-executive-functioning]
+  moral: A behavior that looks like rudeness can have another story behind it.
+  review: draft
+  reviewed_by: ""
+
+- id: adhd-002
+  type: in-their-shoes
+  topic: adhd
+  part: understand
+  style: assumption-check
+  prompt: "A friend who seems not to hear you when you speak to them directly just doesn't care."
+  choices:
+    - text: "It might not be about caring. Trouble listening when spoken to directly can be a sign of inattention, and stress, sleep problems or anxiety can look similar, so ask rather than conclude."
+      best: true
+    - text: "Yes. If they cared, they would listen."
+    - text: "Yes, unless they say sorry afterward."
+    - text: "No. It always means they are tired."
+  research_shows: >
+    NIMH lists difficulty listening when spoken to directly among the signs of inattention, and
+    notes that stress, sleep disorders, anxiety, depression and other conditions can cause similar
+    symptoms. That is why asking works better than concluding. The international consensus
+    statements on ADHD, from 2021 and updated in 2026, were written to counter misconceptions that
+    stigmatize people with ADHD.
+  sources: [nimh-adhd, wfadhd-consensus-2021, wfadhd-consensus-2026]
+  moral: Ask before you decide what someone's behavior means.
+  review: draft
+  reviewed_by: ""
+
+- id: adhd-003
+  type: in-their-shoes
+  topic: adhd
+  part: understand
+  style: scene
+  prompt: >
+    A family member has forgotten a planned lunch with you, again. You are tempted to tell them
+    they never make an effort.
+  choices:
+    - text: "Suggest a shared calendar reminder a day ahead, and ask what would help."
+      best: true
+    - text: "Tell them they never make an effort."
+    - text: "Stop making plans with them."
+    - text: "Say nothing, and keep a list of every time it happens."
+  research_shows: >
+    NIMH lists forgetting daily activities such as chores, errands, events and appointments among
+    the signs of inattention. Calendars, reminders, timers and to-do lists are among the supports
+    the Job Accommodation Network suggests for keeping track of time and tasks.
+  sources: [nimh-adhd, jan-adhd]
+  moral: Forgetting a plan is not the same as not caring about it.
+  review: draft
+  reviewed_by: ""
+
+# ---------------------------------------------------------------- Appreciate
+# Never a "superpower", never "better at" as a group, always "many people without ADHD do too",
+# and never less support because of a strength.
+
+- id: adhd-app-001
+  type: in-their-shoes
+  topic: adhd
+  part: appreciate
+  style: assumption-check
+  prompt: "People with ADHD are more creative than everyone else."
+  choices:
+    - text: "Not reliably. Creativity is the strength researchers mention most often in ADHD, but findings are inconsistent, and many people without ADHD describe the same strengths."
+      best: true
+    - text: "Yes. Research shows creativity comes with ADHD."
+    - text: "No. Research shows people with ADHD are less creative."
+    - text: "Yes, but only in childhood."
+  research_shows: >
+    A 2026 review of 125 studies found creativity was the strength most often studied and
+    mentioned in research on adults with ADHD, and called that research early. In a study of 200
+    adults with ADHD and 200 without, adults with ADHD rated themselves higher on some strengths,
+    including creativity, while the two groups rated many strengths about the same. A review of
+    studies in children and teenagers found the findings on creativity did not give a uniform
+    picture.
+  sources: [rafael-2026-strengths, hargitai-2025-strengths, adhd-creativity-youth-review]
+  moral: A strength someone has is worth noticing; a strength a whole group is assumed to have is a stereotype.
+  review: draft
+  reviewed_by: ""
+
+- id: adhd-app-002
+  type: in-their-shoes
+  topic: adhd
+  part: appreciate
+  style: scene
+  prompt: >
+    A teammate throws themselves into problems they find interesting, and sometimes struggles to
+    start routine ones. You want to help them do well.
+  choices:
+    - text: "Ask what kinds of work they enjoy and do best, match some of their work to that, and keep supports such as to-do lists for the routine tasks."
+      best: true
+    - text: "Give them only the interesting work, since that is where they shine."
+    - text: "Steer them away from the interesting problems, since those are just a distraction."
+    - text: "Leave it alone: it will even out on its own."
+  research_shows: >
+    In a study of adults with and without ADHD, knowing one's own strengths, and to some extent
+    using them, went with better wellbeing, better quality of life and fewer mental health
+    symptoms, in both groups. A review of 79 studies on work found that adults with ADHD can
+    thrive in employment with the right fit between person and job, along with accommodations and
+    support, such as the to-do lists the Job Accommodation Network suggests.
+  sources: [hargitai-2025-strengths, hotte-meunier-2024, jan-adhd]
+  moral: Using strengths and keeping support go together.
+  review: draft
+  reviewed_by: ""
+
+# gen-app-001 is written for any topic, but its source studied adults with and without ADHD, so
+# it stays an ADHD question until a source supports the general point.
+- id: gen-app-001
+  type: in-their-shoes
+  topic: adhd
+  part: appreciate
+  style: scene
+  prompt: >
+    A friend is often described only by their difficulties. You want to see the whole person.
+  choices:
+    - text: "Ask them what they are good at and what they enjoy, and listen."
+      best: true
+    - text: "Tell them their difficulties are really hidden gifts."
+    - text: "Avoid the subject of what they find hard."
+    - text: "Remind them that everyone struggles with something."
+  research_shows: >
+    In a study of adults with and without ADHD, knowing one's own strengths went with better
+    wellbeing, better quality of life and fewer mental health symptoms, in both groups. Asking
+    someone about their strengths helps them, and you, see more than the difficulties.
+  sources: [hargitai-2025-strengths]
+  moral: Everyone is more than the hardest thing about their day.
+  review: draft
+  reviewed_by: ""

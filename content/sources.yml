@@ -1,0 +1,289 @@
+# Every source a question may cite. A question names sources by `id`.
+#
+#   title, organization (or authors), year: shown to players as the source line
+#   url:       the page players open
+#   checked:   the date the link and the claims were last checked
+#   verified:  yes (the link works and the claims were read), partial, or no. A reviewed
+#              question cannot cite a source marked no.
+#
+# Recheck every source at least twice a year. Recheck the ADHD consensus statement whenever a new
+# edition appears: the World Federation of ADHD is setting up a standing committee to update it.
+
+# ---------------------------------------------------------------- ADHD
+
+- id: wfadhd-consensus-2021
+  title: "The World Federation of ADHD International Consensus Statement: 208 Evidence-based Conclusions about the Disorder"
+  organization: Faraone, S. V., et al. Neuroscience & Biobehavioral Reviews 128:789-818
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8328933/
+  doi: 10.1016/j.neubiorev.2021.01.022
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    Read in full on PMC (author manuscript). It was written to challenge misconceptions that
+    stigmatize people with ADHD. It does not list everyday symptoms, so scenes about symptoms
+    cite NIMH and CDC instead.
+
+- id: wfadhd-consensus-2026
+  title: "The World Federation of ADHD International Consensus Statement: 2026 Update"
+  organization: Faraone, S. V., et al. Neuroscience & Biobehavioral Reviews 193:107083
+  year: 2026
+  url: https://doi.org/10.1016/j.neubiorev.2026.107083
+  doi: 10.1016/j.neubiorev.2026.107083
+  checked: 2026-11-30
+  verified: partial
+  notes: >
+    The published version (PubMed 43044899) is behind a subscription. Its abstract was read on
+    PubMed and Europe PMC: 252 statements from studies published January 2021 to July 2025, with
+    the goal of reducing misconceptions and stigma. The body was read in the authors' open
+    preprint (PsyArXiv, doi 10.31234/osf.io/w5n9t_v1), which says 250 statements. It makes
+    statements on causes, prevalence and treatment (all left out of this game), and none on
+    late-onset ADHD, emotional dysregulation as a core symptom, defining impairment, or strengths.
+
+- id: nimh-adhd
+  title: "Attention-Deficit/Hyperactivity Disorder: What You Need to Know"
+  organization: National Institute of Mental Health (NIMH)
+  year: 2024
+  url: https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    Revised 2024. Lists difficulty listening when spoken to directly, and forgetting daily
+    activities such as chores, errands, events, appointments and phone calls, among signs of
+    inattention; interrupting or intruding on others (in conversations, games or meetings) and
+    struggling to wait among hyperactivity-impulsivity signs; symptoms for at least 6 months, in
+    two or more settings, with impairment; and stress, sleep disorders, anxiety and depression as
+    things that can cause similar symptoms.
+
+- id: cdc-adhd-symptoms
+  title: Symptoms of ADHD
+  organization: Centers for Disease Control and Prevention (CDC)
+  year: 2026
+  url: https://www.cdc.gov/adhd/signs-symptoms/index.html
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    Last updated June 1, 2026. Everyday behaviors (interrupting others a lot, a hard time waiting
+    one's turn), the three presentations, and no single test to diagnose ADHD. Examples are framed
+    around children.
+
+- id: chadd-nrc
+  title: About the National Resource Center on ADHD
+  organization: CHADD
+  year: 2026
+  url: https://chadd.org/about-nrc/
+  checked: 2026-11-30
+  verified: yes
+  notes: A national clearinghouse for evidence-based information on ADHD, primarily funded by CDC.
+
+- id: nice-ng87
+  title: "Attention deficit hyperactivity disorder: diagnosis and management (NG87)"
+  organization: National Institute for Health and Care Excellence (NICE)
+  year: 2018
+  url: https://www.nice.org.uk/guidance/ng87
+  checked: ""
+  verified: no
+  notes: >
+    The NICE site refused automated requests. Search listings show it was published March 2018
+    and updated since (September 2019; a May 2025 note). Mike: check the current update date in a
+    browser before any question cites it. No question cites it yet.
+
+- id: aus-adhd-guideline-2023
+  title: The Australian evidence-based clinical practice guideline for attention deficit hyperactivity disorder
+  organization: May, T., et al. Australian & New Zealand Journal of Psychiatry 57(8):1101-1116
+  year: 2023
+  url: https://doi.org/10.1177/00048674231166329
+  doi: 10.1177/00048674231166329
+  checked: 2026-11-30
+  verified: yes
+  notes: Citation details confirmed in Europe PMC (PMID 37254562). No question cites it yet.
+
+- id: jan-adhd
+  title: "Accommodation and Compliance: Attention Deficit/Hyperactivity Disorder (ADHD)"
+  organization: Job Accommodation Network (JAN), U.S. Department of Labor
+  year: 2026
+  url: https://askjan.org/disabilities/Attention-Deficit-Hyperactivity-Disorder-AD-HD.cfm
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    No date on the page. Lists meetings to discuss expectations, to-do lists, and assistive
+    technology such as timers, apps and calendars, and links to calendar and reminder solutions.
+    It does not mention giving an agenda before meetings or a note-taker.
+
+- id: jan-executive-functioning
+  title: Accommodation Solutions for Individuals with Executive Functioning Deficits
+  organization: Job Accommodation Network (JAN), U.S. Department of Labor
+  year: 2026
+  url: https://askjan.org/articles/Executive-Functioning-Deficits.cfm
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    Linked from the JAN ADHD page. Lists providing minutes of meetings and trainings, allowing a
+    recorder, and setting a timer to sound an alarm.
+
+# ---------------------------------------------------------------- Dyslexia
+
+- id: ida-2025-definition
+  title: 2025 Dyslexia Definition Project
+  organization: International Dyslexia Association
+  year: 2025
+  url: https://dyslexiaida.org/2025-dyslexia-definition-project/
+  checked: 2026-11-30
+  verified: partial
+  notes: >
+    The IDA site refused automated requests, so the page was not read. Its definition, adopted by
+    the IDA Board on October 22, 2025, was read in full in the companion paper (ida-2025-annals).
+    Search results also show an IDA page at /2026-definition-of-dyslexia/: Mike, check which page
+    IDA now treats as current.
+
+- id: ida-2025-annals
+  title: "Defining dyslexia: 2025 revision"
+  organization: Catts, H. W., Haynes, C. W., and Joshi, R. M. Annals of Dyslexia 76(3):409-437
+  year: 2026
+  url: https://doi.org/10.1007/s11881-026-00363-4
+  doi: 10.1007/s11881-026-00363-4
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    Read in full through Europe PMC (PMC13759596). The definition: difficulties in word reading
+    and/or spelling, involving accuracy, speed, or both. The 2002 reference to "other cognitive
+    abilities" was removed; children with lower IQs show the same word reading difficulties,
+    causes, brain bases and response to instruction as children with higher IQs. Nothing on
+    effort or motivation.
+
+- id: anderson-2020-reversals
+  title: A Review of Online Dyslexia Learning Modules
+  organization: Anderson, A., Sarlo, G. L., Pearlstein, H., and McGrath, L. M. Frontiers in Education 5
+  year: 2020
+  url: https://www.frontiersin.org/articles/10.3389/feduc.2020.00118/full
+  doi: 10.3389/feduc.2020.00118
+  checked: 2026-11-30
+  verified: yes
+  notes: Calls "backwards reading" a prevalent myth; letter reversals are developmentally common in early literacy.
+
+- id: apa-sld
+  title: What Are Specific Learning Disorders?
+  organization: American Psychiatric Association
+  year: 2024
+  url: https://www.psychiatry.org/patients-families/specific-learning-disorder/what-is-specific-learning-disorder
+  checked: 2026-11-30
+  verified: yes
+  notes: Last reviewed March 2024. DSM-5 specifiers for reading (dyslexia), written expression (dysgraphia) and mathematics (dyscalculia).
+
+- id: nichd-sld-consensus
+  title: "Understanding, educating, and supporting children with specific learning disabilities: 50 years of science and practice"
+  organization: Grigorenko, E. L., et al. American Psychologist 75(1):37-51
+  year: 2020
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6851403/
+  doi: 10.1037/amp0000452
+  checked: 2026-11-30
+  verified: yes
+  notes: By the principal investigators of the NICHD-funded Learning Disabilities Research Centers. No question cites it yet.
+
+- id: ycdc
+  title: What is Dyslexia?
+  organization: Yale Center for Dyslexia & Creativity
+  year: 2026
+  url: https://dyslexia.yale.edu/dyslexia/what-is-dyslexia/
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    Also an advocacy organization: cite only alongside a second approved source. It uses the
+    "unexpected difficulty" framing that the IDA 2025 definition dropped, so do not cite it for
+    anything about intelligence.
+
+- id: durham-2024
+  title: "Identifying students with dyslexia: exploration of current assessment methods"
+  organization: Daniel, J., Clucas, L., and Wang, H.-H. Annals of Dyslexia 75(1):19-41
+  year: 2024
+  url: https://doi.org/10.1007/s11881-024-00313-y
+  doi: 10.1007/s11881-024-00313-y
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    Read through Europe PMC (PMC11954703): a survey of 274 assessors, with letter reversal the
+    most common misconception. Durham University's news item (August 28, 2024) refused automated
+    requests and was read on EurekAlert; its percentages are not used.
+
+# ---------------------------------------------------------------- Strengths (the Appreciate part)
+# Use these only for what researchers have described and studied, never to say a group is better
+# at something. Strengths research is early.
+
+- id: rafael-2026-strengths
+  title: "Attention Deficit/Hyperactivity Disorder (ADHD)-Related Strengths in Adults: A Scoping Review"
+  organization: Rafael, R. B., et al. Journal of Attention Disorders 30(10):1207-1232
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13538910/
+  doi: 10.1177/10870547261425737
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    Read in full through Europe PMC. 125 studies; creativity was the most frequently studied and
+    mentioned strength; the authors call strengths-based work in ADHD in its infancy. The paper
+    gives two different percentages for creativity, so none is used.
+
+- id: hargitai-2025-strengths
+  title: The role of psychological strengths in positive life outcomes in adults with ADHD
+  organization: Hargitai, L. D., et al. Psychological Medicine 55:e278
+  year: 2025
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12527501/
+  doi: 10.1017/S0033291725101232
+  checked: 2026-11-30
+  verified: yes
+  notes: >
+    Read in full through Europe PMC. 200 adults with ADHD and 200 without, self-reported. In both
+    groups, knowing one's strengths (and to some extent using them) went with better wellbeing,
+    quality of life and fewer mental health symptoms. Adults with ADHD endorsed 10 strengths more
+    strongly, including hyperfocus, humor and creativity, and the groups were similar on 14 of 25;
+    creativity was less prominent than the authors predicted.
+
+- id: hotte-meunier-2024
+  title: "Strengths and challenges to embrace attention-deficit/hyperactivity disorder in employment: A systematic review"
+  organization: Hotte-Meunier, A., et al. Neurodiversity 2
+  year: 2024
+  url: https://doi.org/10.1177/27546330241287655
+  doi: 10.1177/27546330241287655
+  checked: 2026-11-30
+  verified: partial
+  notes: >
+    The publisher's page refused automated requests; the abstract was read through Crossref.
+    79 studies. Adults with ADHD can adapt and thrive in employment with the right
+    person-environment fit, accommodations and support. Say "can thrive with", not "associated with".
+
+- id: adhd-creativity-youth-review
+  title: "The relationship between ADHD and creativity in childhood and adolescence: A systematic review"
+  organization: Szabo, J., and Linderkamp, F. Social Sciences & Humanities Open 14:103791
+  year: 2026
+  url: https://doi.org/10.1016/j.ssaho.2026.103791
+  doi: 10.1016/j.ssaho.2026.103791
+  checked: 2026-11-30
+  verified: partial
+  notes: >
+    The publisher's page refused automated requests; the abstract was read through OpenAlex.
+    15 studies; the findings do not give a uniform picture, though some point to a possible
+    positive link, especially in subclinical samples and on divergent-thinking tasks.
+
+- id: dyslexia-visuospatial-meta-2018
+  title: Meta-analytic findings reveal lower means but higher variances in visuospatial ability in dyslexia
+  organization: Chamberlain, R., et al. British Journal of Psychology 109(4):897-916
+  year: 2018
+  url: https://doi.org/10.1111/bjop.12321
+  doi: 10.1111/bjop.12321
+  checked: 2026-11-30
+  verified: partial
+  notes: >
+    Abstract read through Europe PMC (the full text is paywalled): lower mean performance on
+    visuospatial tasks, with greater variability, in people with dyslexia.
+
+- id: dyslexia-creativity-meta-2021
+  title: "Developmental dyslexia and creativity: A meta-analysis"
+  organization: Majeed, N. M., et al. Dyslexia 27(2):187-203
+  year: 2021
+  url: https://doi.org/10.1002/dys.1677
+  doi: 10.1002/dys.1677
+  checked: 2026-11-30
+  verified: partial
+  notes: >
+    Abstract read through Europe PMC (the full text is paywalled): 14 studies; no overall
+    difference in creativity; adults with dyslexia scored higher than controls but children and
+    adolescents did not; limited support for the idea that people with dyslexia are more creative.

@@ -1,0 +1,12 @@
+# Puzzle types. In Their Shoes is the first; later types (Study Smarter, Spot the Spin, How Your
+# Mind Works) are one entry here plus their questions. `parts` names the parts of a daily puzzle
+# and how many questions each takes, in order; a type without parts has single-part days.
+- id: in-their-shoes
+  name: In Their Shoes
+  badge: "👟"
+  about: Understanding another person's experience.
+  parts:
+    - id: understand
+      count: 3
+    - id: appreciate
+      count: 1
