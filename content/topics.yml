@@ -1,0 +1,13 @@
+# Topics. `badge` is the small label every puzzle shows, and the only topic detail a shared
+# result reveals. A new topic is one entry here plus its questions and sources.
+- id: adhd
+  name: ADHD
+  badge: ADHD
+  family: Attention-deficit/hyperactivity disorder
+- id: dyslexia
+  name: Dyslexia
+  badge: Dyslexia
+  family: >
+    Specific learning disorder (DSM-5), or in friendlier wording, learning differences. The DSM-5
+    has three specifiers: reading (dyslexia), written expression (dysgraphia) and mathematics
+    (dyscalculia). Only dyslexia is covered so far.

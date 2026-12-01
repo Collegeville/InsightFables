@@ -1,0 +1,7 @@
+# The parts of an In Their Shoes day. `name` is what players see on each part's step; rename freely.
+- id: understand
+  name: Understand
+  about: Behavior, and how to respond helpfully.
+- id: appreciate
+  name: Appreciate
+  about: Noticing and supporting a person's strengths. Never replaces support or minimizes difficulty.

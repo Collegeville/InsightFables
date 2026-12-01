@@ -1,0 +1,76 @@
+# Dyslexia, In Their Shoes: assumption checks only, until an approved source supports response
+# advice. Leave out: prevalence, any creativity advantage or "sea of strengths", the IQ-discrepancy
+# framing and diagnostic details, treatment, colored lenses and vision claims, and causes beyond
+# what the IDA 2025 definition states. Dysgraphia, dyscalculia and APD are not covered.
+
+# ---------------------------------------------------------------- Understand
+
+- id: dys-001
+  type: in-their-shoes
+  topic: dyslexia
+  part: understand
+  style: assumption-check
+  prompt: "People with dyslexia see letters and words backward."
+  choices:
+    - text: "Not quite. Reversing letters is common for all children learning to read; the core difficulty in dyslexia is with reading and spelling words accurately and fluently."
+      best: true
+    - text: "Yes. Seeing letters backward is the main sign of dyslexia."
+    - text: "Yes, but only with letters such as b and d."
+    - text: "No. Dyslexia is about understanding speech, not reading."
+  research_shows: >
+    A 2020 review calls "backwards reading" a widespread myth: letter reversals are common for
+    all children early in learning to read. The International Dyslexia Association's 2025
+    definition describes dyslexia as difficulty with word reading and/or spelling, in accuracy,
+    speed, or both. The myth is persistent: in a 2024 survey of people who assess dyslexia,
+    reversing letters was the most common misconception.
+  sources: [anderson-2020-reversals, ida-2025-annals, ida-2025-definition, durham-2024]
+  moral: The real difficulty is quieter than the myth.
+  review: draft
+  reviewed_by: ""
+
+- id: dys-002
+  type: in-their-shoes
+  topic: dyslexia
+  part: understand
+  style: assumption-check
+  prompt: "A child who struggles to read just isn't smart enough."
+  choices:
+    - text: "Intelligence doesn't explain it. Children with lower and higher IQs show the same kind of word-reading difficulty, and the 2025 definition of dyslexia no longer refers to intelligence."
+      best: true
+    - text: "Yes. Reading ability mostly reflects intelligence."
+    - text: "Yes, unless the child does well in other subjects."
+    - text: "No. Dyslexia only affects children with very high IQs."
+  research_shows: >
+    The paper behind the International Dyslexia Association's 2025 definition reports that
+    children with lower and higher IQs show the same word-reading difficulties, with the same
+    causes, brain basis and response to teaching. The new definition removed the earlier wording
+    that tied dyslexia to other thinking abilities.
+  sources: [ida-2025-annals]
+  moral: How hard reading is says little about how bright someone is.
+  review: draft
+  reviewed_by: ""
+
+# ---------------------------------------------------------------- Appreciate
+
+- id: dys-app-001
+  type: in-their-shoes
+  topic: dyslexia
+  part: appreciate
+  style: assumption-check
+  prompt: "People with dyslexia are all especially creative or visually gifted."
+  choices:
+    - text: "That isn't established. Studies disagree: one meta-analysis found no overall difference in creativity, and another found lower average performance on visual-spatial tasks, with more variation between people."
+      best: true
+    - text: "Yes. Dyslexia comes with a visual gift."
+    - text: "Yes, for creativity, though not for visual skills."
+    - text: "No. People with dyslexia are less creative than others."
+  research_shows: >
+    A 2021 meta-analysis of 14 studies found no overall difference in creativity between people
+    with and without dyslexia, with higher scores for adults but not children, and called the
+    support for a creativity advantage limited. A 2018 meta-analysis found lower average
+    performance on visual-spatial tasks in dyslexia, with more variation from person to person.
+    The strengths worth noticing are the ones a particular person has.
+  sources: [dyslexia-creativity-meta-2021, dyslexia-visuospatial-meta-2018]
+  moral: Notice the person's strengths, not the group's legend.
+  review: draft
+  reviewed_by: ""

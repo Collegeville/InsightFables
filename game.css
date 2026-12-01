@@ -1,0 +1,35 @@
+/* InsightFables: the question card, choices, and "What research shows". Colors come from
+   FablesCore's shared variables, so light and dark themes both work. */
+.if-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+.if-badge { font-size: 1.1rem; }
+.if-draft { padding: 1px 8px; border: 1px dashed var(--muted); border-radius: 999px; font-size: 0.8rem; }
+
+.if-card { margin: 0 0 10px; padding: 12px 14px; border-left: 4px solid var(--accent); border-radius: 6px; background: var(--surface, var(--paper)); }
+.if-lead { margin: 0 0 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.if-prompt { margin: 0; line-height: 1.5; }
+.if-assumption-check .if-prompt { font-style: italic; }
+.if-ask { margin: 0 0 4px; font-weight: 700; }
+
+.if-choices { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.if-choice {
+  display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
+  font: inherit; line-height: 1.45; text-align: left; cursor: pointer;
+}
+.if-choice:hover:not(:disabled) { border-color: var(--accent); }
+.if-choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.if-choice:disabled { cursor: default; }
+.if-choice.tried { color: var(--muted); }
+.if-choice.tried > span:last-child { text-decoration: line-through; }
+.if-choice.is-answer { border: 2px solid var(--good); background: var(--good-soft); color: var(--ink); }
+.if-letter { flex: none; min-width: 1.2em; font-weight: 700; color: var(--muted); }
+
+.if-shows { margin: 10px 0; text-align: left; }
+.if-shows h3 { margin: 0 0 6px; font-size: 1rem; }
+.if-shows p { margin: 0 0 8px; line-height: 1.5; }
+.if-note { font-size: 0.9rem; }
+.if-sources { margin: 0; padding-left: 18px; font-size: 0.85rem; line-height: 1.45; }
+.if-sources a { color: inherit; font-weight: 700; }
+.if-checked { color: var(--muted); }
+.if-topic { padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--paper); font-size: 0.8rem; font-weight: 700; }
+.if-awareness { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }

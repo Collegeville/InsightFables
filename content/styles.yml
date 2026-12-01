@@ -1,0 +1,12 @@
+# Question styles. `lead` heads the text the player reads; `ask` is the question under it (a
+# question can override it with its own `ask`); `level` sets the Unlimited level.
+- id: assumption-check
+  name: Assumption check
+  lead: Common belief
+  ask: Which statement matches what the research shows?
+  level: 1
+- id: scene
+  name: Scene
+  lead: The scene
+  ask: What is the most helpful and understanding response?
+  level: 2
