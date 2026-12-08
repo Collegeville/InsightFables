@@ -13,7 +13,7 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (root) {
   'use strict';
 
-  const VERSION = '0.12.0';
+  const VERSION = '0.16.0';
 
   // ---------------------------------------------------------------- dates
   // Dates are ISO strings (YYYY-MM-DD). Arithmetic is done in UTC day numbers so results never
@@ -85,6 +85,21 @@
   // `ramp` is true (the weekly-ramp rules apply: Sunday capstones, the Monday-to-Saturday climb),
   // false (a game with no ramp), or a Monday 'YYYY-MM-DD' from which the ramp starts; earlier
   // days are checked without it.
+  // Further reading: a puzzle (or a part of a day) may carry `learnMore`, one link or a list of
+  // links, each { text, url }. Only https links with text are shown; validateBank reports the rest.
+  function learnMoreLinks(p) {
+    const raw = p?.learnMore;
+    const list = raw === undefined || raw === null ? [] : Array.isArray(raw) ? raw : [raw];
+    return list.filter((l) => typeof l?.text === 'string' && l.text.trim() && /^https:\/\/[^\s]+$/.test(l?.url ?? ''));
+  }
+
+  function checkLearnMore(p, where, errors) {
+    const raw = p?.learnMore;
+    if (raw === undefined) return;
+    const list = Array.isArray(raw) ? raw : [raw];
+    if (!list.length || learnMoreLinks(p).length !== list.length) errors.push(`${where}: learnMore must be a link or a list of links, each with text and an https url`);
+  }
+
   const rampOn = (ramp, date) => ramp === true || (typeof ramp === 'string' && dayNumber(date) >= dayNumber(ramp));
 
   // A bank may name the Monday its own ramp starts (`rampFrom`), for a game that added the ramp
@@ -120,9 +135,11 @@
             else if (ids.has(part.id)) errors.push(`${at}: id "${part.id}" is also used by ${ids.get(part.id)}`);
             else ids.set(part.id, at);
             if (part.maxAttempts !== undefined && (!Number.isInteger(part.maxAttempts) || part.maxAttempts < 1)) errors.push(`${at}: maxAttempts must be a whole number`);
+            checkLearnMore(part, at, errors);
           }
         }
         if (p.maxAttempts !== undefined && (!Number.isInteger(p.maxAttempts) || p.maxAttempts < 1)) errors.push(`${where}: maxAttempts must be a whole number`);
+        checkLearnMore(p, where, errors);
         if (p.puzzleVersion !== undefined && (!Number.isInteger(p.puzzleVersion) || p.puzzleVersion < 1)) errors.push(`${where}: puzzleVersion must be a whole number from 1`);
       }
       const sorted = [...serials].sort((a, b) => a - b);
@@ -459,7 +476,7 @@
   // the player across time zones. Nothing is sent anywhere. Moved from DataFables.
 
   const CRLF = '\r\n';
-  const icsText = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const icsText = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   // Lines over 75 octets continue on the next line after a single space.
   function icsFold(line) {
     const size = (s) => new TextEncoder().encode(s).length;
@@ -685,7 +702,129 @@
       },
       read,
       write,
+      backing, // the device storage itself, which every Fables game on the same site shares
     };
+  }
+
+  // ---------------------------------------------------------------- my daily list
+  // A player can choose some of the Fables to play each day, in their own order, on the Games page
+  // (collegeville.github.io/games/#my-list), then keep one tab on games/today/: it opens the first
+  // game on the list not yet played today, each game's results offer "Next: <game>", and the last
+  // one goes back to games/today/, which says the list is done and starts again the next day.
+  // Every game is served from that one site, so they all see the same storage: the Games page
+  // writes the list under LIST_KEY, and each game reads it. Nothing is sent anywhere.
+  //
+  //   fables:list = { "v": 1,
+  //                   "games":   [{ "id": "codefables", "name": "CodeFables", "url": "https://…/CodeFables/" }, …],
+  //                   "offered": ["codefables", …],    // every game the player has been shown, so later ones can be tagged New
+  //                   "skipped": { "date": "2026-12-07", "ids": ["earfables"] } }   // skipped today; ignored on any other day
+  //
+  // The Games page keeps its own copy of these few lines (it does not load the core); this format
+  // is pinned by test/daily-list.test.js, so change both together.
+
+  const LIST_KEY = 'fables:list';
+
+  // The player's list, or null when they have none (or it cannot be read).
+  function dailyList(storage) {
+    try {
+      const list = JSON.parse(storage?.getItem(LIST_KEY) ?? 'null');
+      if (list?.v !== 1 || !Array.isArray(list.games)) return null;
+      const games = list.games.filter((g) => g && typeof g.id === 'string' && typeof g.name === 'string' && typeof g.url === 'string');
+      const skipped = typeof list.skipped?.date === 'string' && Array.isArray(list.skipped.ids) ? { date: list.skipped.date, ids: list.skipped.ids } : null;
+      return games.length ? { games, offered: Array.isArray(list.offered) ? list.offered : [], skipped } : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // Whether a game's daily puzzle for `day` is finished on this device, read from that game's own
+  // records: a single puzzle once it is recorded, a multi-part day once every part is.
+  function playedToday(storage, gameId, day) {
+    let records;
+    try {
+      records = Object.values(JSON.parse(storage?.getItem(`fables:${gameId}:records`) ?? '{}') ?? {});
+    } catch {
+      return false;
+    }
+    const todays = records.filter((r) => r?.track === 'daily' && r.date === day);
+    if (todays.some((r) => !r.set)) return true;
+    const parts = new Map();
+    for (const r of todays) parts.set(r.set, { need: r.parts, have: new Set([...(parts.get(r.set)?.have ?? []), r.part]) });
+    return [...parts.values()].some((s) => s.have.size >= s.need);
+  }
+
+  // Done with a game for today: its daily puzzle is played, or the player skipped it today.
+  const skippedToday = (list, gameId, day) => list?.skipped?.date === day && list.skipped.ids.includes(gameId);
+  const doneToday = (storage, list, gameId, day) => skippedToday(list, gameId, day) || playedToday(storage, gameId, day);
+
+  // Where a game points next: null when the game is not on the player's list; otherwise its place
+  // on the list (`at`, from 0, of `count`) and the next game after it not yet done today (null
+  // when there is none).
+  function nextInList(storage, gameId, day) {
+    const list = dailyList(storage);
+    const at = list ? list.games.findIndex((g) => g.id === gameId) : -1;
+    if (at < 0) return null;
+    return { at, count: list.games.length, next: list.games.slice(at + 1).find((g) => !doneToday(storage, list, g.id, day)) ?? null };
+  }
+
+  // Skip a game for today: it counts as done until the day changes. Returns false if the list
+  // could not be written.
+  function skipInList(storage, gameId, day) {
+    try {
+      const raw = JSON.parse(storage.getItem(LIST_KEY));
+      const ids = raw.skipped?.date === day && Array.isArray(raw.skipped.ids) ? raw.skipped.ids : [];
+      raw.skipped = { date: day, ids: [...new Set([...ids, gameId])] };
+      storage.setItem(LIST_KEY, JSON.stringify(raw));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  // ---------------------------------------------------------------- new in the Fables family
+  // When a game joins the family, a player hears about it once, on the next results screen of any
+  // Fables game. The Games page publishes the family as games/catalog.json on the same site:
+  //
+  //   { "v": 1, "games": [{ "id", "name", "url", "summary", "launched" }, …] }   // newest first
+  //
+  // and every game, and the Games page, remember which games this player already knows:
+  //
+  //   fables:family = { "v": 1, "known": ["codefables", …] }
+  //
+  // The first time, every game in the catalog is known, so nobody gets a list of the whole family.
+  // Nothing is sent anywhere. The format is pinned by test/new-games.test.js.
+
+  const FAMILY_KEY = 'fables:family';
+
+  function knownGames(storage) {
+    try {
+      const f = JSON.parse(storage?.getItem(FAMILY_KEY) ?? 'null');
+      return f?.v === 1 && Array.isArray(f.known) ? f.known : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function markKnown(storage, ids) {
+    try {
+      storage.setItem(FAMILY_KEY, JSON.stringify({ v: 1, known: [...new Set([...(knownGames(storage) ?? []), ...ids])] }));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  // The catalog's games this player has not heard of, newest first; [] the first time (when every
+  // game becomes known) and for a catalog that cannot be read. The game being played is never new.
+  function newGames(storage, catalog, selfId) {
+    const games = (Array.isArray(catalog?.games) ? catalog.games : []).filter((g) => g && typeof g.id === 'string' && typeof g.name === 'string' && /^https:\/\//.test(g.url ?? ''));
+    if (!games.length) return [];
+    const known = knownGames(storage);
+    if (!known) {
+      markKnown(storage, [...games.map((g) => g.id), selfId]);
+      return [];
+    }
+    return games.filter((g) => !known.includes(g.id) && g.id !== selfId);
   }
 
   // ---------------------------------------------------------------- sharing
@@ -891,6 +1030,13 @@
     return el;
   }
 
+  // "Learn more:" and the puzzle's further-reading links, after the moral; each opens in a new tab.
+  function learnMore(p) {
+    const links = learnMoreLinks(p);
+    return links.length ? h('p', { class: 'fables-learn' }, h('span', {}, 'Learn more: '),
+      links.flatMap((l, i) => [i > 0 && ', ', h('a', { href: l.url, target: '_blank', rel: 'noopener' }, l.text)])) : null;
+  }
+
   const plural = (n, word) => `${n} ${n === 1 ? word : word === 'try' ? 'tries' : `${word}s`}`;
   const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   const tries = (n) => `${WORDS[n] ?? n} ${n === 1 ? 'try' : 'tries'}`;
@@ -940,6 +1086,7 @@
     const unlimitedMode = () => store.loadState(MODE_KEY) ?? defaultMode;
     // A game may plug in its own storage (see README, "Store adapter"); otherwise the core's.
     const store = options.store ?? createStore(game.id, undefined, options.migrations);
+    if (knownGames(store.backing)) markKnown(store.backing, [game.id]); // playing a game makes it known: no longer New on the Games page
     const shell = mountShell(game);
     const provider = options.provider ?? bankProvider(bank ?? {}, options.unlimitedGenerator);
     const ctx = () => ({ store, records: store.records(), day, el: h });
@@ -1094,6 +1241,31 @@
     const partName = (part, k) => `Part ${partLetter(k)}${part.label ? `, ${part.label}` : ''}`;
     const verdictFor = (solved, used, max) => (solved ? `Solved in ${tries(used)}.` : max === 1 ? 'Not solved.' : `Not solved. All ${tries(max)} used.`);
 
+    // New in the Fables family: the catalog comes from the Games page on this same site, read once
+    // per visit, and only when the page is served over http(s) (not opened from disk).
+    let catalogRead = null;
+    const familyCatalog = () => {
+      if (game.newGames === false || !/^https?:$/.test(root.location.protocol)) return Promise.resolve(null);
+      catalogRead ??= root.fetch(new URL('catalog.json', game.gamesUrl ?? GAMES_URL).pathname, { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null);
+      return catalogRead;
+    };
+    // One line on the results screen for games added since the player last looked, then they are known.
+    async function announceNewGames(result) {
+      const catalog = await familyCatalog();
+      const fresh = newGames(store.backing, catalog, game.id);
+      const after = result.querySelector('.fables-after');
+      if (!fresh.length || !result.isConnected || !after) return;
+      const shown = fresh.slice(0, 3);
+      const more = fresh.length - shown.length;
+      after.before(h('aside', { class: 'fables-new-games', 'aria-label': 'New in the Fables family' },
+        h('p', {}, h('strong', {}, 'New in the Fables family')),
+        shown.map((g) => h('p', {}, h('a', { href: g.url }, g.name), typeof g.summary === 'string' && g.summary ? `: ${g.summary}` : '')),
+        more > 0 && h('p', {}, h('a', { href: game.gamesUrl ?? GAMES_URL }, `And ${plural(more, 'more game')} on the Games page`))));
+      markKnown(store.backing, catalog.games.map((g) => g.id));
+    }
+
     // `puzzle` is the whole daily entry (with its parts, on a multi-part day) or an Unlimited puzzle.
     function showResults({ puzzle, track }) {
       const fresh = justFinished?.puzzle === puzzle;
@@ -1107,6 +1279,10 @@
       const used = state.answers.length;
       const max = triesFor(puzzle);
       const onTime = track === 'daily' && puzzle.date === day;
+      // My daily list (from the Games page): after today's puzzle, point to the next game on it.
+      const gamesUrl = game.gamesUrl ?? GAMES_URL;
+      const inList = onTime ? nextInList(store.backing, game.id, day) : null;
+      const listDone = !!inList && !inList.next;
       const streak = currentStreak(store.records(), day);
       const { outcome, lead, line } = resultMessage({ solved, total, id: puzzle.id, messages: game.messages });
       const verdict = set ? (solved ? `${solved} of ${total} parts solved.` : `None of the ${total} parts solved.`) : verdictFor(solved, used, max);
@@ -1141,11 +1317,15 @@
         ...[].concat(options.resultNote?.(last, { solved: !!state.solved, track, set, screen: 'results' }) ?? []),
         last.explanation && h('p', { class: 'fables-explanation' }, last.explanation),
         last.moral && h('p', { class: 'fables-moral' }, h('span', {}, 'Moral: '), last.moral),
+        learnMore(last),
         !set && h('p', { class: 'fables-after' }, boardLink(puzzle.id, track, 'See the puzzle')),
         shareBox(shareText(shareInput), shareParts(shareInput), `${game.id}-${track === 'unlimited' ? 'U' : ''}${puzzle.serial}.png`),
+        listDone && h('p', { class: 'fables-list-done' }, 'That’s your list for today.'),
         h('p', { class: 'fables-after' },
           track === 'unlimited' && h('button', { type: 'button', class: 'fables-button', onclick: nextUnlimited }, 'Next puzzle'),
-          h('a', { class: `fables-button${track === 'unlimited' ? ' secondary' : ''} fables-more`, href: game.gamesUrl ?? GAMES_URL }, 'Play more Fables?'),
+          inList?.next
+            ? h('a', { class: 'fables-button fables-more fables-next-game', href: inList.next.url }, `Next: ${inList.next.name}`)
+            : h('a', { class: `fables-button${track === 'unlimited' ? ' secondary' : ''} fables-more`, href: listDone ? `${gamesUrl}today/` : gamesUrl }, listDone ? 'Back to my list' : 'Play more Fables?'),
           track === 'daily' && h('a', { href: '#unlimited' }, 'Play more in Unlimited')),
         reportLink(last, track, set),
       ].filter(Boolean));
@@ -1162,6 +1342,7 @@
         result.focus({ preventScroll: true });
       }
       root.scrollTo({ top: 0 });
+      announceNewGames(result);
     }
 
     // A first-visit card for a tab, shown once with a "Got it" button. A game may supply its own
@@ -1186,6 +1367,21 @@
 
     const loading = () => shell.main.replaceChildren(h('p', { class: 'fables-notice' }, 'Loading…'));
 
+    // My daily list: while today's puzzle here is not done, a line says where this game is on the
+    // player's list and offers to skip it for today, on to the next game (or back to the list).
+    function listBar() {
+      if (archiveDate) return null;
+      const place = nextInList(store.backing, game.id, day);
+      if (!place || playedToday(store.backing, game.id, day)) return null;
+      const to = place.next ? place.next.url : `${game.gamesUrl ?? GAMES_URL}today/`;
+      return h('p', { class: 'fables-list-bar' },
+        `Your daily list: game ${place.at + 1} of ${place.count}. `,
+        h('a', {
+          href: to,
+          onclick: () => { skipInList(store.backing, game.id, day); }, // the link then goes on as usual
+        }, place.next ? `Skip to ${place.next.name}` : 'Skip, back to my list'));
+    }
+
     async function showToday(token) {
       const date = archiveDate ?? day;
       let puzzle = linkedDaily;
@@ -1197,7 +1393,7 @@
       }
       if (!checkOne(puzzle, 'daily')) return undefined;
       if (!puzzle) {
-        shell.main.replaceChildren(h('section', { class: 'fables-empty' },
+        shell.main.replaceChildren(...[listBar()].filter(Boolean), h('section', { class: 'fables-empty' },
           h('h2', {}, archiveDate ? 'No puzzle that day' : 'No puzzle today'),
           h('p', {}, 'There is no daily puzzle for this date. Unlimited mode always has more.'),
           h('p', {}, h('a', { href: '#unlimited' }, 'Play Unlimited'))));
@@ -1205,7 +1401,7 @@
       }
       const slot = rampSlot(puzzle.date);
       const label = !rampOn(ramp, puzzle.date) ? WEEKDAYS[weekday(puzzle.date)] : slot.capstone ? 'Sunday capstone' : `${slot.weekday} · level ${slot.level} of 6`;
-      const before = [intro('today'), practiceNote(puzzle)].filter(Boolean);
+      const before = [listBar(), intro('today'), practiceNote(puzzle)].filter(Boolean);
       if (puzzle.parts) return showParts(puzzle, label, before);
       return play(puzzle, 'daily', `#${puzzle.serial} · ${shortDate(puzzle.date)} · ${label}`, before);
     }
@@ -1519,6 +1715,7 @@
           ...[].concat(options.resultNote?.(puzzle, { solved: !!state.solved, track, set: inSet?.set ?? null, screen: 'puzzle' }) ?? []),
           puzzle.explanation && h('p', { class: 'fables-explanation' }, puzzle.explanation),
           puzzle.moral && h('p', { class: 'fables-moral' }, h('span', {}, 'Moral: '), puzzle.moral),
+          learnMore(puzzle),
           nextPart >= 0 && h('p', { class: 'fables-after' }, h('button', {
             type: 'button',
             class: 'fables-button',
@@ -2030,7 +2227,7 @@
     // dates and schedule
     dayNumber, addDays, weekday, isValidDate, today, shortDate, rampSlot, weekStart, planWeek, assignSerials,
     // banks
-    validateBank, assertBank, dailyFor, findPuzzle,
+    validateBank, assertBank, learnMoreLinks, dailyFor, findPuzzle,
     // playing the collection again
     planRepeats, withRepeats, publishedBank, nextOpenMonday,
     // versions
@@ -2045,7 +2242,11 @@
     // browser helper for games' hooks
     el: (...args) => h(...args),
     // progress
-    createStore, memoryStorage, reminderIcs, skillsOf, streakDays, currentStreak, maxStreak, trackStats,
+    createStore, memoryStorage, reminderIcs,
+    // my daily list
+    LIST_KEY, dailyList, playedToday, nextInList, skipInList,
+    // new in the Fables family
+    FAMILY_KEY, newGames, markKnown, skillsOf, streakDays, currentStreak, maxStreak, trackStats,
     // sharing
     MARKS, shareParts, shareText, shareUrl, feedbackLink, missingSettings, drawShareCard,
     // results screen
